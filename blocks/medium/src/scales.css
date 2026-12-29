@@ -1,0 +1,264 @@
+.s-view {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  --s-tint: color-mix(in srgb, var(--warm) 10%, var(--bg));
+  --s-ink: color-mix(in srgb, var(--blue) 85%, var(--ink));
+}
+.s-view .s-line,
+.s-view .s-caption,
+.s-view .s-missing {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.s-view .s-eyebrow,
+.s-view .s-amount,
+.s-view .s-side,
+.s-view .s-tick,
+.s-view .s-rank,
+.s-view .s-gap,
+.s-view .s-legend,
+.s-distribution .s-line,
+.s-one {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.s-view .s-amount {
+  flex: none;
+}
+.s-view .s-eyebrow {
+  font-weight: 550;
+  color: var(--ink);
+}
+.s-view .s-missing {
+  padding: 10px 6px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: left;
+}
+.s-view .s-empty {
+  padding: 20px 0;
+  color: var(--muted);
+}
+.s-view :is(.s-caption, .s-missing):hover {
+  background: var(--soft);
+}
+.s-view :is(.s-caption, .s-missing).s-selected {
+  color: var(--warm);
+}
+.s-view .record.s-selected {
+  background: var(--s-tint);
+}
+
+.s-timeline .s-period {
+  position: relative;
+  padding-left: 23px;
+}
+.s-timeline .s-period::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.s-timeline .s-period:first-child::before {
+  top: 19px;
+}
+.s-timeline .s-caption {
+  padding: 8px 6px;
+  position: relative;
+  text-align: left;
+}
+.s-timeline .s-caption::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 16px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--s-ink);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.s-timeline .s-caption.s-selected::before {
+  background: var(--warm);
+}
+.s-timeline .s-period-name {
+  font: 20px/1.2 var(--serif);
+}
+.s-timeline .s-gap {
+  font-style: italic;
+  padding: 5px 6px;
+}
+
+.s-rhythm,
+.s-distribution {
+  padding: 15px 2px;
+}
+.s-view .s-grid {
+  display: grid;
+  grid-template-columns: 52px repeat(var(--s-width), minmax(0, 1fr));
+  gap: 4px;
+  margin: 20px 0;
+  text-align: center;
+  align-items: stretch;
+}
+.s-view .s-grid.s-years {
+  grid-template-columns: repeat(var(--s-width), minmax(0, 1fr));
+}
+.s-view .s-grid .s-tick {
+  padding-bottom: 4px;
+}
+.s-view .s-grid .s-side {
+  text-align: left;
+  align-self: center;
+}
+.s-view .s-cell {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: color-mix(in srgb, var(--blue) var(--s-density, 0%), var(--soft));
+  color: var(--ink);
+  border-radius: 3px;
+  height: clamp(28px, 6cqi, 48px);
+  text-align: center;
+  padding: 0;
+  font: 12px/1.25 var(--mono);
+}
+.s-view .s-years .s-cell {
+  height: auto;
+  min-height: 60px;
+  padding: 6px 0;
+  gap: 5px;
+}
+.s-view .s-stamp {
+  font-size: 10px;
+}
+.s-view .s-cell.s-selected {
+  outline: 2px solid var(--warm);
+  outline-offset: -2px;
+  background: var(--s-tint);
+}
+.s-view .s-cell:enabled:hover,
+.s-view .s-cell:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: -2px;
+}
+.s-view .s-legend {
+  color: var(--ink);
+}
+@container (max-width: 530px) {
+  .s-view .s-grid {
+    gap: 2px;
+    grid-template-columns: 36px repeat(var(--s-width), minmax(0, 1fr));
+  }
+  .s-view .s-grid .s-tick,
+  .s-view .s-grid .s-side {
+    font-size: 10px;
+  }
+  .s-view .s-grid .s-tick:not(:first-child) {
+    writing-mode: vertical-lr;
+    justify-self: center;
+  }
+  .s-view .s-grid .s-cell {
+    font-size: 10px;
+  }
+  .s-view .s-stamp {
+    writing-mode: vertical-lr;
+  }
+}
+
+.s-ranks .s-line {
+  padding: 8px 6px;
+}
+.s-ranks .record {
+  position: relative;
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 9px 6px 14px;
+}
+.s-view .s-rank {
+  font: 11px var(--mono);
+}
+.s-ranks .s-scale {
+  position: absolute;
+  bottom: 5px;
+  height: 4px;
+  left: 41px;
+  right: 6px;
+  background: var(--soft);
+}
+.s-ranks .s-bar,
+.s-ranks .s-zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+}
+.s-ranks .s-zero {
+  top: -2px;
+  bottom: -2px;
+  background: var(--muted);
+  width: 1px;
+}
+.s-ranks .s-selected .s-bar {
+  background: var(--warm);
+}
+.s-ranks .s-selected .s-rank {
+  color: var(--warm);
+}
+
+.s-view .s-hist {
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+  gap: clamp(2px, 0.5cqi, 6px);
+  margin: 24px 0 7px;
+}
+.s-view .s-bin {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-direction: column;
+  height: clamp(140px, 26cqi, 230px);
+  padding: 20px 0 0;
+}
+.s-view .s-bin:only-child {
+  max-width: 90px;
+}
+.s-view .s-bin .s-amount {
+  flex: 0 0 auto;
+  padding-bottom: 3px;
+  color: var(--ink);
+}
+.s-view .s-pillar {
+  width: 100%;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--blue) 66%, var(--bg));
+  border-radius: 2px 2px 0 0;
+}
+.s-view .s-bin:is(:hover, :focus-visible) .s-pillar {
+  background: var(--s-ink);
+}
+.s-view .s-bin.s-selected .s-pillar {
+  background: var(--warm);
+}
+.s-view .s-one,
+.s-distribution .s-legend {
+  text-align: center;
+}
+.s-distribution .s-legend {
+  margin-top: 12px;
+}
